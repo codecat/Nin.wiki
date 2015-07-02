@@ -43,3 +43,36 @@ $this->render('foo');
 ```
 
 This will render the `foo` view, located at `views/controller/view.php`. So if the above line was in `IndexController`, the view would be located at `views/index/foo.php`.
+
+You can also pass parameters to the `render()` function, like so:
+
+```PHP
+$this->render('foo', array(
+  'bar' => 'hello ',
+  'foobar' => 'world'
+));
+```
+
+Your view can then use these parameters as if the keys in the array were PHP variables:
+
+```PHP
+<p>The controller says: <b><?= $bar . $foobar ?></b></p>
+```
+
+If you create a layout file at `views/layout.php`, you can use that as a wrapper for your views. It will expose the `$content` variable for the rendered view. It could for example look like this:
+
+```PHP
+<!doctype html>
+<html>
+  <head>
+    <title>My website</title>
+  </head>
+
+  <body>
+    <h1>My website</h1>
+    <div class="content">
+      <?= $content ?>
+    </div>
+  </body>
+</html>
+```
