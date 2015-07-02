@@ -115,5 +115,5 @@ $msg = Message::findByQuery('SELECT * FROM `messages` WHERE `Message` LIKE :tm',
 echo $msg->Message;
 ```
 
-The query in the example above will be executed as `SELECT * FROM \`messages\` WHERE \`Message\` LIKE '%hey%'`
+The query in the example above will be executed as `SELECT * FROM ``messages`` WHERE ``Message`` LIKE '%hey%'`
 
