@@ -9,7 +9,7 @@ Nin uses an MVC system, where `Model` and `Controller` are the key classes, and 
 ## A very basic example
 Let's say you own `example.com` and you want to put a Nin site on there. Just clone Nin anywhere on the server, and create an `index.php` with the following lines:
 
-```
+```PHP
 <?php
 include('/var/www_nin/nf.php');
 nf_begin(__DIR__);
@@ -23,7 +23,7 @@ nf error: Controller does not exist (Details: "/var/www/html/controllers/index.p
 
 By default, Nin will use `index/index` as a standard route. Routing works as `controller/action`. What this means, is that you could create `controllers/foo.php`, and put this code in:
 
-```
+```PHP
 <?php
 class FooController extends Controller
 {
