@@ -62,6 +62,11 @@ public function __construct()
 }
 ```
 
+## `renderPartial($view, $options)`
+The arguments to this function are the same as with `render()`, except that it will not echo, nor will it wrap a layout around it. As described before, `render()` uses this function to render its view into the layout.
+
+This function is useful if you want to render multiple views inside of another view, for example.
+
 ## `registerCSS($filename)`
 Registers a CSS file for inclusion in the head. This is useful to only include certain CSS or JS files (also see `registerJS`) in a certain action or controller.
 
