@@ -58,7 +58,7 @@ $msg->Message = str_replace('shit', '****', $msg->Message);
 $msg->save();
 ```
 
-# static `findByPk($pk)`
+## static `findByPk($pk)`
 Get an object by its primary key. A simple example is:
 
 ```PHP
@@ -66,7 +66,7 @@ $msg = Message::findByPk(1);
 echo $msg->Message;
 ```
 
-# static `findByAttributes($attributes)`
+## static `findByAttributes($attributes)`
 Get an object by the given attributes array. The keys in the array represent column names, and the values represent the column values. In our database example above, you can get a single Message based on the User column, like this:
 
 ```PHP
@@ -76,7 +76,7 @@ $msg = Message::findByAttributes(array(
 echo 'Your first message: ' . $msg->Message;
 ```
 
-# static `findAllByAttributes($attributes, $options)`
+## static `findAllByAttributes($attributes, $options)`
 Get an array of objects by the given attributes array. This works the same as with `findByAttributes`, except it returns all rows as an array instead of a single one.
 
 ```PHP
@@ -98,10 +98,10 @@ $messages = Message::findAllByAttributes(array(
 ));
 ```
 
-# static `findAll($options)`
+## static `findAll($options)`
 Get all rows in the table and return them as objects. This accepts an `$options` argument, which acts the same as the `findAllByAttributes` function.
 
-# static `countByAttributes($attributes)`
+## static `countByAttributes($attributes)`
 Count how many rows match the given attributes in the `$attributes` array, which acts the same as in `findAllByAttributes`.
 
 # static `findByQuery($query, $params)`
@@ -116,3 +116,4 @@ echo $msg->Message;
 ```
 
 The query in the example above will be executed as `SELECT * FROM `messages` WHERE `Message` LIKE '%hey%'`
+
