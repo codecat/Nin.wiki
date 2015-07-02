@@ -46,3 +46,73 @@ class User extends Model
 
 Fairly basic. These classes will allow you to insert rows, update rows, delete rows, and select rows. The process of which is described below.
 
+Once you have a model object, you can access the columns like this:
+
+```PHP
+// get a message from the database
+$msg = Message::findByPk(1);
+echo $msg->Message;
+
+// censor bad words
+$msg->Message = str_replace('shit', '****', $msg->Message);
+$msg->save();
+```
+
+# static `findByPk($pk)`
+Get an object by its primary key. A simple example is:
+
+```PHP
+$msg = Message::findByPk(1);
+echo $msg->Message;
+```
+
+# static `findByAttributes($attributes)`
+Get an object by the given attributes array. The keys in the array represent column names, and the values represent the column values. In our database example above, you can get a single Message based on the User column, like this:
+
+```PHP
+$msg = Message::findByAttributes(array(
+  'User' => 1
+));
+echo 'Your first message: ' . $msg->Message;
+```
+
+# static `findAllByAttributes($attributes, $options)`
+Get an array of objects by the given attributes array. This works the same as with `findByAttributes`, except it returns all rows as an array instead of a single one.
+
+```PHP
+$messages = Message::findAllByAttributes(array(
+  'User' => 1
+));
+foreach($messages as $msg) {
+  echo $msg->ID . ': ' . $msg->Message;
+}
+```
+
+This function also takes an `$options` array. Currently, this only supports the `order` key, so that you can sort the objects differently. For example, to sort on the primary key descending, you do:
+
+```PHP
+$messages = Message::findAllByAttributes(array(
+  'User' => 1
+), array(
+  'order' => 'desc'
+));
+```
+
+# static `findAll($options)`
+Get all rows in the table and return them as objects. This accepts an `$options` argument, which acts the same as the `findAllByAttributes` function.
+
+# static `countByAttributes($attributes)`
+Count how many rows match the given attributes in the `$attributes` array, which acts the same as in `findAllByAttributes`.
+
+# static `findByQuery($query, $params)`
+Perform the given `$query` on the database and return the first result. if `$params` is a given array, it will use that to generate the parameters for the query, where the keys of the array will be replaced in the query with the values of the array, encoded. For example:
+
+```PHP
+$search = 'hey';
+$msg = Message::findByQuery('SELECT * FROM `messages` WHERE `Message` LIKE :tm', array(
+  ':search' => '%' . $search . '%'
+));
+echo $msg->Message;
+```
+
+The query in the example above will be executed as `SELECT * FROM `messages` WHERE `Message` LIKE '%hey%'`
