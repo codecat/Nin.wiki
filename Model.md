@@ -104,8 +104,8 @@ Get all rows in the table and return them as objects. This accepts an `$options`
 ## static `countByAttributes($attributes)`
 Count how many rows match the given attributes in the `$attributes` array, which acts the same as in `findAllByAttributes`.
 
-# static `findByQuery($query, $params)`
-Perform the given `$query` on the database and return the first result. if `$params` is a given array, it will use that to generate the parameters for the query, where the keys of the array will be replaced in the query with the values of the array, encoded. For example:
+## static `findByQuery($query, $params)`
+Perform the given `$query` on the database and return the first result. If the optional `$params` argument is a given array, it will use that to generate the parameters for the query, where the keys of the array will be replaced in the query with the values of the array, encoded. For example:
 
 ```PHP
 $search = 'hey';
@@ -117,3 +117,29 @@ echo $msg->Message;
 
 The query in the example above will be executed as `SELECT * FROM ``messages`` WHERE ``Message`` LIKE '%hey%'`
 
+## static `findAllByQuery($query, $params, $options)`
+The same as `findByQuery`, except returns multiple rows. Also accepts an optional `$options` array, but this is not used at the moment.
+
+## static `countByQuery($query, $params)`
+A combination of `findByQuery` and `countByAttributes`. Counts how many rows are returned by the query and returns the result.
+
+## `save()`
+Saves any changes made to the model into the database. If this is a new object and it hasn't been added to the database yet, it will call `insert()`. Returns `true` if succeeded, or `false` if there was some error.
+
+## `insert()`
+Insert the row into the database. If the object that you call this on is already in the database, it will simply create yet another row, and update the primary key value with the newly inserted primary key. Returns `true` if succeeded, or `false` if there was some error.
+
+## `remove()`
+Removes the row from the database. This will do nothing if the row never came from the database or was never inserted. Returns `true` if succeeded, or `false` if there was some error.
+
+## `setParameters($params)`
+Sets all keys and values based on the given array. This is especially useful when using [Active Forms](Active-Forms). You can also invoke this function by simply setting the `parameters` property, as the magic setter will always look for `set`-prefixed functions first. For example:
+
+```PHP
+$msg = new Message();
+$msg->parameters = $_POST['Message'];
+$msg->User = Nin::uid();
+if($msg->validate()) {
+  $msg->save();
+}
+```
