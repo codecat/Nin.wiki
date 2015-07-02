@@ -1,12 +1,37 @@
-## What is Nin?
+# What is Nin?
 Nin is a minimalistic PHP framework based on some of the ideas of Yii 1 and 2. It stands for "No It's Not", a play on Yii's "Yes It Is".
 
-## How does it work?
+# How does it work?
 By relying on PHP 5.4 features, we can achieve some of the effects of Yii 2 while keeping the integrity of some of Yii 1's well-designed features.
 
 Nin uses an MVC system, where `Model` and `Controller` are the key classes, and views are included PHP files.
 
-## A very basic example
+# Quick start
+You can use the Nin CLI interface with `nfc.php`. It allows you to create a simple skeleton website, with a default layout using [Foundation](http://foundation.zurb.com/).
+
+```
+$ git clone https://github.com/AngeloG/Nin.git
+$ cd Nin
+$ ./nfc.php create /var/www/html
+```
+
+# Using Composer
+Quickly get started with Nin by installing the dependency via Composer. You can find the package [on Packagist](https://packagist.org/packages/angelog/nin). Install it by running:
+
+```
+$ composer require angelog/nin
+$ cp vendor/angelog/nin/.htaccess .
+```
+
+Then create `index.php`:
+
+```PHP
+<?php
+include('vendor/angelog/nin/nf.php');
+nf_begin(__DIR__);
+```
+
+# A very basic example
 Let's say you own `example.com` and you want to put a Nin site on there. Just clone Nin anywhere on the server, and create an `index.php` with the following lines:
 
 ```PHP
