@@ -60,3 +60,42 @@ Define what the default entry points are. By default, the url `example.com/` wil
 
 * `controller` (string) The default controller name to use when no controller is given in routing.
 * `action` (string) The default action name to use when no action is given in routing.
+
+## `validation`
+Various validation settings.
+
+* `regex_controllers` (string) The regex used for validating a controller name is valid.
+* `regex_actions` (string) The regex used for validating an action name is valid.
+* `parameters_exclusive` (boolean) Whether to set a model's parameters exclusively or inclusively. Defaults to being exclusive.
+
+    Exclusive means that when using `setParameters()` (or simply setting the `parameters` property of the model), it will look through the model validation rules first, and only apply keys that aren't marked with the `unsafe` validator.
+
+    Setting the parameters inclusive means that all parameters will be set regardless of validation rules, unless the rule is marked with the `unsafe` validator.
+
+    *(This might eventually change to a per-model setting in a future update, if needed.)*
+
+## `sql`
+MySQL database settings.
+
+* `enabled` (boolean) Whether to use MySQL. Defaults to `false`.
+* `hostname` (string) The hostname to connect to.
+* `username` (string) The username to use for authentication.
+* `password` (string) The password to use for authentication.
+* `database` (string) The database to use.
+
+## `params`
+Additional parameters you might find helpful to be in a configuration file. This is entirely up to the developer.
+
+When putting a key/value pair inside of this array, you can get the value by using the `nf_param` function, like this:
+
+```PHP
+nf_begin(__DIR__, array(
+  'params' => array(
+    'title' => 'My Super Cool Website'
+  )
+));
+```
+
+```PHP
+echo '<h1>' . nf_param('title') . '</h1>';
+```
