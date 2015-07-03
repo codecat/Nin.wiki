@@ -1,0 +1,62 @@
+The configuration for Nin is passed in the `nf_begin` function in `index.php`. Because of this reason, it is advisable to call `nf_begin` like this:
+
+```PHP
+nf_begin(__DIR__, include('config.php'));
+```
+
+Then, you could put `config.php` in `.gitignore` and possibly make a `config.example.php` file for MySQL settings and such.
+
+The array you pass to `nf_begin` will be merged with the default config, and Nin will use that merged array to define its behaviour.
+
+## `nf.php`
+All default settings can be found in `nf.php` in the framework sources. This is the very first file you include. The configuration is held in the `$nf_cfg` global array.
+
+## `paths`
+Settings for paths. Normally, you wouldn't need to change this, unless you want different folder names for `controllers`, `views`, etc.
+
+Here's an example. Note, you don't have to pass every option, this is just listing the defaults:
+
+```PHP
+nf_begin(__DIR__, array(
+  'paths' => array(
+    'base' => '/',
+    'controllers' => 'controllers',
+    'views' => 'views',
+    'models' => 'models',
+    'components' => 'components'
+  )
+);
+```
+
+So, this array has the following keys:
+
+* `base` (string) The base path. If your site resides in a different path such as `example.com/website/`, you should set this to `/website/`.
+* `controllers` (string) The name of the controllers folder to be used for searching controllers.
+* `views` (string) The name of the views folder to be used for searching views.
+* `models` (string) The name of the models folder to be used for searching models.
+* `components` (string) The name of the components folder to be used for searching components.
+
+## `routing`
+This is the configuration of URL routing.
+
+* `preferRules` (boolean) Prefer to use defined routing rules before trying basic `controller/action` rules.
+* `rules` (array) The routing rules you want to use. This should be an array with the keys set to regex strings matching a URL, and their values set to the resulting routed path in the form of `controller/action`. The value can use `$1` strings to replace groups matched in the regex.
+
+    For example, if we want to add the username to the end of the URL, such as `example.com/john`, and route it to `user/view`:
+
+    ```PHP
+    nf_begin(__DIR__, array(
+      'routing' => array(
+        'rules' => array(
+          // route to: UserController::actionView($username)
+          '/^\\/(?<username>[A-Za-z0-9]+)/' => 'user/view'
+        )
+      )
+    ));
+    ```
+
+## `index`
+Define what the default entry points are. By default, the url `example.com/` will route to `index/index`, and `example.com/foo` will route to `foo/index`. You can change the default controller name and the action name here.
+
+* `controller` (string) The default controller name to use when no controller is given in routing.
+* `action` (string) The default action name to use when no action is given in routing.
