@@ -23,7 +23,9 @@ nf_begin(__DIR__, array(
     'controllers' => 'controllers',
     'views' => 'views',
     'models' => 'models',
-    'components' => 'components'
+    'components' => 'components',
+    'i18n' => 'i18n',
+    'validators' => 'validators',
   )
 );
 ```
