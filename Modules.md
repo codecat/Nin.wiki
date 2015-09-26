@@ -21,3 +21,5 @@ class FooController extends Controller
 It is worth noting that it will still use `views/layout.php` as its layout by default, since that's what's set in the controller by default. To change this, you could change `$this->layout` to some other filename.
 
 The same module subfolder idea also works for models, components, and validators. So for example, `models/test/User.php` is accessible from the `test` module.
+
+Modules work recursively as well. You could for example have a module inside of a module, and they allow autoloading of models, components, and validators, as a sort of "scope". This means that `example.com/foo/bar/controller/action` uses a module `foo` and inside of that a module `bar`. Controllers inside of `bar` have access to the root models and components as well as the ones form `foo`, but not the other way around.
