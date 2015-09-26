@@ -37,6 +37,8 @@ So, this array has the following keys:
 * `views` (string) The name of the views folder to be used for searching views.
 * `models` (string) The name of the models folder to be used for searching models.
 * `components` (string) The name of the components folder to be used for searching components.
+* `i18n` (string) The name of the internationalization folder to be used for translation tables.
+* `validators` (string) The name of the validators folder to be used for searching validators.
 
 ## `routing`
 This is the configuration of URL routing.
