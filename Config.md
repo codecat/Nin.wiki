@@ -78,14 +78,15 @@ Various validation settings.
 
     *(This might eventually change to a per-model setting in a future update, if needed.)*
 
-## `sql`
-MySQL database settings.
+## `db`
+Database settings.
 
-* `enabled` (boolean) Whether to use MySQL. Defaults to `false`.
-* `hostname` (string) The hostname to connect to.
-* `username` (string) The username to use for authentication.
-* `password` (string) The password to use for authentication.
-* `database` (string) The database to use.
+* `class` (string) The type of database to connect to. Currently only `MySQL` is available.
+* `options` (associative array)
+  * `hostname` (string) The hostname to connect to.
+  * `username` (string) The username to use for authentication.
+  * `password` (string) The password to use for authentication.
+  * `database` (string) The database to use.
 
 ## `params`
 Additional parameters you might find helpful to be in a configuration file. This is entirely up to the developer.
