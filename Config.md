@@ -88,6 +88,21 @@ Database settings.
   * `password` (string) The password to use for authentication.
   * `database` (string) The database to use.
 
+## `cache`
+Caching settings when using `nf_cache()`.
+
+* `class` (string) The type of caching to use. Currently the available options are `APC`, `APCu`, and `PhpRedis`. When you're not hosting a Redis server, the recommended type is `APCu`. When no class is provided (the default), `Dummy` is used which only caches data for individual requests.
+* `options` (associative array) Options specific to the type of caching used.
+  * For APC and APCu:
+    * `prefix` (string) The prefix to use for caching keys. The default is `"nin_"`.
+  * For PhpRedis:
+    * `host` (string) The hostname to connect to. By default, this is `"127.0.0.1"`.
+    * `port` (int) The port to connect to. By default, this is `6379`.
+    * `database` (int) The database number to use when connecting. Defaults to 0.
+    * `password` (string) The password to use when connecting.
+    * `timeout` (float) Connection timeout in seconds.
+    * `retry_interval` (int) Retry interval in milliseconds.
+
 ## `params`
 Additional parameters you might find helpful to be in a configuration file. This is entirely up to the developer.
 
